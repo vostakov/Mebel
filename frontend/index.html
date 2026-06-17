@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>МебельПРО — Управление продукцией</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="app">
+    <header class="header">
+        <div class="logo">
+            <div class="logo">МебельПРО</div>
+            <!-- <img src="logo.png"alt="МебельПРО"> -->
+            </div>
+        <div class="title">Подсистема работы с продукцией</div>
+    </header>
+
+    <div class="layout">
+        <nav class="sidebar">
+            <button id="nav-products" class="nav-btn active"> Продукция</button>
+            <button id="nav-product-types" class="nav-btn"> Типы продукции</button>
+            <button id="nav-materials" class="nav-btn"> Материалы</button>
+            <button id="nav-workshops" class="nav-btn"> Цеха</button>
+            <button id="nav-product-workshops" class="nav-btn"> Продукция-Цеха</button>
+            <button id="nav-calc" class="nav-btn"> Расчёт сырья</button>
+        </nav>
+
+        <main class="content">
+            <div class="hero">
+                <div>
+                    <p class="hero-kicker">Система контроля производства</p>
+                </div>
+
+                
+                <div style="border-radius: 20px; overflow: hidden; display: inline-block; max-width: 300px;">
+                    <div class="tenor-gif-embed" 
+                        data-postid="26964777" 
+                        data-share-method="host" 
+                        data-aspect-ratio="1" 
+                        data-width="100%">
+    </div>
+    <script async src="https://tenor.com/embed.js"></script>
+</div>
+            
+            </div>
+
+            <section id="page-products" class="page visible">
+                <div class="section-header">
+                    <h2> Список продукции</h2>
+                    <button id="btn-add" class="primary">＋ Добавить продукт</button>
+                </div>
+
+                <div id="message" class="message hidden"></div>
+
+                <table id="products-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Наименование</th>
+                        <th>Артикул</th>
+                        <th>Мин. стоимость</th>
+                        <th>Тип</th>
+                        <th>Материал</th>
+                        <th>Время изготовления</th>
+                        <th>Действия</th>
+                    </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+            <section id="page-product-types" class="page">
+                <h2> Типы продукции</h2>
+                <table id="product-types-table">
+                    <thead>
+                    <tr>
+                        <th>Тип продукции</th>
+                        <th>Коэффициент</th>
+                    </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+            <section id="page-materials" class="page">
+                <h2> Материалы</h2>
+                <table id="materials-table">
+                    <thead>
+                    <tr>
+                        <th>Тип материала</th>
+                        <th>Процент потерь</th>
+                    </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+            <section id="page-workshops" class="page">
+                <h2> Цеха</h2>
+                <table id="workshops-table">
+                    <thead>
+                    <tr>
+                        <th>Название цеха</th>
+                        <th>Тип цеха</th>
+                        <th>Количество сотрудников</th>
+                    </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+            <section id="page-product-workshops" class="page">
+                <h2> Продукция-Цеха</h2>
+                <label>Выберите продукт:
+                    <select id="product-workshops-select">
+                        <option value="">-- Загрузка... --</option>
+                    </select>
+                </label>
+                <button id="btn-load-product-workshops" class="primary">Загрузить данные</button>
+                <table id="product-workshops-table">
+                    <thead>
+                    <tr>
+                        <th>Продукция</th>
+                        <th>Цех</th>
+                        <th>Время изготовления (ч)</th>
+                    </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <div id="product-workshops-time" class="info"></div>
+            </section>
+
+            <section id="page-calc" class="page">
+                <h2> Расчёт сырья</h2>
+                <form id="raw-form" class="grid-form">
+                    <label>Тип продукции:
+                        <select id="raw_product_type_name" required>
+                            <option value="">-- Загрузка... --</option>
+                        </select>
+                    </label>
+                    <label>Тип материала:
+                        <select id="raw_material_name" required>
+                            <option value="">-- Загрузка... --</option>
+                        </select>
+                    </label>
+                    <label>Количество продукции:
+                        <input type="number" id="raw_quantity" min="0" required>
+                    </label>
+                    <label>Длина:
+                        <input type="number" id="raw_param1" min="0" step="0.01" required>
+                    </label>
+                    <label>Ширина:
+                        <input type="number" id="raw_param2" min="0" step="0.01" required>
+                    </label>
+                    <button type="submit" class="primary">Рассчитать</button>
+                </form>
+                <div id="raw-result" class="info"></div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer">© 2006–2025 МебельПРО</footer>
+</div>
+
+<div id="product-form-modal" class="modal hidden">
+    <div class="modal-content">
+        <h2 id="form-title">Добавить продукт</h2>
+        <form id="product-form">
+            <input type="hidden" id="product_id">
+
+            <label>Наименование:
+                <input type="text" id="product_name" required>
+            </label>
+
+            <label>Артикул:
+                <input type="number" id="article" min="0" required>
+            </label>
+
+            <label>Мин. стоимость:
+                <input type="number" id="min_partner_cost" min="0" step="0.01" required>
+            </label>
+
+            <label>Тип продукта:
+                <select id="product_type_name">
+                    <option value="">-- Загрузка... --</option>
+                </select>
+            </label>
+
+            <label>Основной материал:
+                <select id="main_material_name">
+                    <option value="">-- Загрузка... --</option>
+                </select>
+            </label>
+
+            <div class="form-buttons">
+                <button type="submit" class="primary">Сохранить</button>
+                <button type="button" id="btn-cancel" class="secondary">Отмена</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
+
